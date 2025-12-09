@@ -1,0 +1,276 @@
+<!--<!DOCTYPE html>-->
+<!--<html>-->
+<!--<head>-->
+<!--  &lt;!&ndash;-->
+<!--    If you are serving your web app in a path other than the root, change the-->
+<!--    href value below to reflect the base path you are serving from.-->
+
+<!--    The path provided below has to start and end with a slash "/" in order for-->
+<!--    it to work correctly.-->
+
+<!--    For more details:-->
+<!--    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base-->
+
+<!--    This is a placeholder for base href that will be replaced by the value of-->
+<!--    the `&#45;&#45;base-href` argument provided to `flutter build`.-->
+<!--  &ndash;&gt;-->
+<!--  <base href="/">-->
+<!--&lt;!&ndash;  <base href="/web/">&ndash;&gt;-->
+
+
+<!--  <meta charset="UTF-8">-->
+<!--  <meta content="IE=Edge" http-equiv="X-UA-Compatible">-->
+<!--  <meta name="description" content="Taskyz - Guided Work. Real Results.-->
+<!--Stay on top of your team's work with Taskyz - the smart task management app that brings structure, visibility, and accountability to your workflow.-->
+<!--Whether you're managing developers, designers, or operations, Tasky helps you track tasks, monitor progress,-->
+<!--and ensure everyone's aligned-without the chaos.">-->
+
+<!--  &lt;!&ndash; iOS meta tags & icons &ndash;&gt;-->
+<!--  <meta name="apple-mobile-web-app-capable" content="yes">-->
+<!--  <meta name="apple-mobile-web-app-status-bar-style" content="black">-->
+<!--  <meta name="apple-mobile-web-app-title" content="tasky">-->
+<!--  <link rel="apple-touch-icon" href="icons/Icon-192.png">-->
+
+<!--  &lt;!&ndash; Favicon &ndash;&gt;-->
+<!--  <link rel="icon" type="image/png" href="favicon.png"/>-->
+
+<!--  <title>Taskyz</title>-->
+<!--  <link rel="manifest" href="manifest.json">-->
+<!--</head>-->
+<!--<body>-->
+<!--  <script>-->
+<!--    if ('serviceWorker' in navigator) {-->
+<!--      window.addEventListener('load', function() {-->
+<!--        navigator.serviceWorker.register('/firebase-messaging-sw.js', {-->
+<!--          scope: './'-->
+<!--        }).then(function(reg) {-->
+<!--          console.log('Service worker registered with scope:', reg.scope);-->
+<!--        }).catch(function(err) {-->
+<!--          console.log('Service worker registration failed: ', err);-->
+<!--        });-->
+<!--      });-->
+<!--    }-->
+<!--  </script>-->
+
+<!--  <script type="module">-->
+<!--    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.6.1/firebase-app.js";-->
+<!--    import { getMessaging, onMessage } from "https://www.gstatic.com/firebasejs/10.6.1/firebase-messaging.js";-->
+
+<!--    const firebaseConfig = {-->
+<!--      apiKey: "AIzaSyDbN7cvYX6FS3CN7h1zxpT_uVdoNMH2P7k",-->
+<!--      authDomain: "tasky-11.firebaseapp.com",-->
+<!--      projectId: "tasky-11",-->
+<!--      storageBucket: "tasky-11.appspot.com",-->
+<!--      messagingSenderId: "301264486631",-->
+<!--      appId: "1:301264486631:web:06e39f7e48d1d36c15e242",-->
+<!--    };-->
+
+<!--    // Initialize Firebase-->
+<!--    const app = initializeApp(firebaseConfig);-->
+<!--    const messaging = getMessaging(app);-->
+<!--    if (Notification.permission !== 'granted' && Notification.permission !== 'denied') {-->
+<!--      Notification.requestPermission().then(permission => {-->
+<!--      console.log('Notification permission:', permission);-->
+<!--     });-->
+<!--    }-->
+
+<!--    // Foreground messages-->
+<!--    onMessage(messaging, (payload) => {-->
+<!--      console.log("Foreground message received:", payload);-->
+
+<!--      const title = payload.notification.title;-->
+<!--      const options = {-->
+<!--        body: payload.notification.body,-->
+<!--        icon: payload.notification.icon || '/favicon.png',-->
+<!--        data: { click_action: payload.notification.click_action || '/' }-->
+<!--      };-->
+
+<!--      if (Notification.permission === 'granted') {-->
+<!--        const notification = new Notification(title, options);-->
+<!--        notification.onclick = (event) => {-->
+<!--          event.preventDefault();-->
+<!--          window.open(notification.data.click_action, '_blank');-->
+<!--          notification.close();-->
+<!--        };-->
+<!--      } else if (Notification.permission !== 'denied') {-->
+<!--        Notification.requestPermission().then(permission => {-->
+<!--          if (permission === 'granted') {-->
+<!--            const notification = new Notification(title, options);-->
+<!--            notification.onclick = (event) => {-->
+<!--              event.preventDefault();-->
+<!--              window.open(notification.data.click_action, '_blank');-->
+<!--              notification.close();-->
+<!--            };-->
+<!--          }-->
+<!--        });-->
+<!--      }-->
+<!--    });-->
+
+<!--    // Register service worker-->
+<!--    if ('serviceWorker' in navigator) {-->
+<!--      navigator.serviceWorker.register('firebase-messaging-sw.js')-->
+<!--        .then(registration => console.log('Service Worker registered:', registration.scope))-->
+<!--        .catch(err => console.error('Service Worker registration failed:', err));-->
+<!--    }-->
+<!--  </script>-->
+<!--  <script src="flutter_bootstrap.js" async></script>-->
+<!--</body>-->
+<!--</html>-->
+
+<!--<html>-->
+<!--<head>-->
+<!--  <base href="/">-->
+
+<!--  <meta charset="UTF-8">-->
+<!--  <meta content="IE=Edge" http-equiv="X-UA-Compatible">-->
+<!--  <meta name="description" content="Taskyz - Guided Work. Real Results.-->
+<!--Stay on top of your team's work with Taskyz - the smart task management app that brings structure, visibility, and accountability to your workflow.">-->
+
+<!--  &lt;!&ndash; iOS meta tags & icons &ndash;&gt;-->
+<!--  <meta name="apple-mobile-web-app-capable" content="yes">-->
+<!--  <meta name="apple-mobile-web-app-status-bar-style" content="black">-->
+<!--  <meta name="apple-mobile-web-app-title" content="tasky">-->
+<!--  <link rel="apple-touch-icon" href="icons/Icon-192.png">-->
+
+<!--  &lt;!&ndash; Favicon &ndash;&gt;-->
+<!--  <link rel="icon" type="image/png" href="favicon.png"/>-->
+
+<!--  <title>Taskyz</title>-->
+<!--  <link rel="manifest" href="manifest.json">-->
+<!--</head>-->
+<!--<body>-->
+<!--<script type="module">-->
+<!--  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.6.1/firebase-app.js";-->
+<!--  import { getMessaging, onMessage } from "https://www.gstatic.com/firebasejs/10.6.1/firebase-messaging.js";-->
+
+<!--  const firebaseConfig = {-->
+<!--    apiKey: "AIzaSyDbN7cvYX6FS3CN7h1zxpT_uVdoNMH2P7k",-->
+<!--    authDomain: "tasky-11.firebaseapp.com",-->
+<!--    projectId: "tasky-11",-->
+<!--    storageBucket: "tasky-11.appspot.com",-->
+<!--    messagingSenderId: "301264486631",-->
+<!--    appId: "1:301264486631:web:06e39f7e48d1d36c15e242",-->
+<!--  };-->
+
+<!--  // Initialize Firebase-->
+<!--  const app = initializeApp(firebaseConfig);-->
+<!--  const messaging = getMessaging(app);-->
+
+<!--  // Ask notification permission once-->
+<!--  if (Notification.permission !== 'granted' && Notification.permission !== 'denied') {-->
+<!--    Notification.requestPermission().then(p => {-->
+<!--      console.log('Notification permission:', p);-->
+<!--    });-->
+<!--  }-->
+
+<!--  // Foreground messages-->
+<!--  onMessage(messaging, (payload) => {-->
+<!--    console.log("Foreground message received:", payload);-->
+
+<!--    // Support both notification & data-only messages-->
+<!--    const title = payload.notification?.title || payload.data?.title || "Taskyz";-->
+<!--    const options = {-->
+<!--      body: payload.notification?.body || payload.data?.body || "",-->
+<!--      icon: payload.notification?.icon || '/favicon.png',-->
+<!--      data: { click_action: payload.data?.click_action || '/' }-->
+<!--    };-->
+
+<!--    if (Notification.permission === 'granted') {-->
+<!--      const n = new Notification(title, options);-->
+<!--      n.onclick = (event) => {-->
+<!--        event.preventDefault();-->
+<!--        window.open(options.data.click_action, '_blank');-->
+<!--        n.close();-->
+<!--      };-->
+<!--    }-->
+<!--  });-->
+
+<!--  // Register service worker (only once, relative path)-->
+<!--  if ('serviceWorker' in navigator) {-->
+<!--    navigator.serviceWorker.register('firebase-messaging-sw.js')-->
+<!--      .then(reg => console.log('Service Worker registered:', reg.scope))-->
+<!--      .catch(err => console.error('Service Worker registration failed:', err));-->
+<!--  }-->
+<!--</script>-->
+
+<!--<script src="flutter_bootstrap.js" async></script>-->
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html>
+<head>
+<!--  <base href="/">-->
+  <base href="/web/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Taskyz - Guided Work. Real Results.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="tasky">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Taskyz</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+<script type="module">
+
+  // Register service worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('firebase-messaging-sw.js')
+      .then(reg => console.log('✅ Service Worker registered:', reg.scope))
+      .catch(err => console.error('❌ SW registration failed:', err));
+  }
+
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.6.1/firebase-app.js";
+  import { getMessaging, onMessage } from "https://www.gstatic.com/firebasejs/10.6.1/firebase-messaging.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDbN7cvYX6FS3CN7h1zxpT_uVdoNMH2P7k",
+    authDomain: "tasky-11.firebaseapp.com",
+    projectId: "tasky-11",
+    storageBucket: "tasky-11.appspot.com",
+    messagingSenderId: "301264486631",
+    appId: "1:301264486631:web:06e39f7e48d1d36c15e242",
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const messaging = getMessaging(app);
+
+  // Ask for permission once
+  if (Notification.permission !== 'granted' && Notification.permission !== 'denied') {
+    Notification.requestPermission().then(p => console.log('Notification permission:', p));
+  }
+
+  // Foreground messages
+  onMessage(messaging, (payload) => {
+    console.log("📩 Foreground message received:", payload);
+
+    const title = payload.notification?.title || payload.data?.title || "Taskyz";
+    const body = payload.notification?.body || payload.data?.body || "";
+    const icon = payload.notification?.icon || payload.data?.icon || '/favicon.png';
+    const clickAction = payload.data?.click_action || '/';
+
+    if (Notification.permission === 'granted') {
+      const n = new Notification(title, { body, icon, data: { clickAction } });
+      n.onclick = (event) => {
+        event.preventDefault();
+        const action = event.currentTarget?.data?.clickAction || clickAction;
+        window.open(action, '_blank');
+        n.close();
+      };
+    }
+  });
+
+</script>
+
+<script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
+
